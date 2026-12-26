@@ -1,0 +1,18 @@
+# 这个仓库只维护目录、示例与社区文档。大型工程由作者独立发布。
+*.blend
+*.blend[0-9]*
+*.unitypackage
+*.zip
+*.7z
+*.rar
+*.log
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+node_modules/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,35 @@
+name: 更正与接力
+description: 更新目录、报告失效或风险、寻找接手人、认领维护或申请撤下条目。
+title: "[更正与接力] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请在标题里写上项目名。**这里是公开讨论区**，请勿粘贴私人对话、身份证明、密钥或有风险的下载链接。
+        认领维护需要与原维护者协商。按原许可独立改作，可直接走「分享项目」并标明来源。
+  - type: dropdown
+    id: action
+    attributes:
+      label: 需要怎样处理？
+      options:
+        - 更正信息或更新状态
+        - 报告链接失效
+        - 寻找接手人
+        - 认领维护
+        - 申请撤下条目
+        - 报告权属、隐私或安全问题
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: 哪个条目？希望做什么改动？
+      description: 写项目名和作者，或贴目录条目链接。更正请给出新内容，接力请说明想交接的部分。举报仅需指明条目位置和风险类型。
+      placeholder: 小叶的「循环动画笔记」原链接打不开了，作者主页上有新版。
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: 可供核对的公开信息
+      description: 可附作者主页、新地址或交接公告。没有可公开的资料就留空。

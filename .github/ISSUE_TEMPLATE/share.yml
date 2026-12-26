@@ -1,0 +1,62 @@
+name: 分享项目
+description: 分享工程、工具、素材、工作流或创作笔记。只有一段经验也欢迎。
+title: "[投稿] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请在标题里写上作品名。可以直接在下方写教程，无需建仓库，也不用承诺持续更新。
+
+        **投稿会公开显示。** 只分享有权公开的内容，别贴密钥、私密链接或个人联系方式。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 最适合放在哪一类？
+      options:
+        - 工程
+        - 工具
+        - 素材
+        - 工作流
+        - 创作笔记
+    validations:
+      required: true
+  - type: textarea
+    id: start
+    attributes:
+      label: 能用它做什么？怎么开始？
+      description: 贴公开链接或直接写下做法。需要特定软件、版本或插件时，请一并注明。
+      placeholder: |
+        这份笔记教你在 Blender 4.2 里做循环动画。
+        在第 1 帧和第 25 帧设相同的姿势，在第 13 帧换个姿势。播放第 1 到 24 帧，避免首尾重复。
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: 怎么署名和联系作者？
+      description: 自己的作品可留空，默认署你的 GitHub 用户名，通过本帖交流。代投请写原作者和公开主页，许可和维护意愿以作者公开声明为准。
+  - type: textarea
+    id: origin
+    attributes:
+      label: 基于哪些作品？
+      description: 独立原创可跳过。改作请附原作链接、作者及改动，使用第三方素材时请列出来源。
+  - type: textarea
+    id: permissions
+    attributes:
+      label: 别人可以怎样使用？
+      description: 贴许可链接或说明能否修改、再发布、商用，如何署名。请分开写明不同部分的限制，不确定可写「待确认」。
+      placeholder: 我的笔记允许署名改编、转载和商用，配图仅供参考。
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: 当前状态
+      description: 代投时若作者未说明维护状态，请先向作者确认，或去交流区推荐。
+      options:
+        - 维护中
+        - 已完结
+        - 求接力
+        - 暂停维护
+    validations:
+      required: true

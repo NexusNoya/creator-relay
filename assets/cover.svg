@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="306" viewBox="0 0 1280 306" role="img" aria-labelledby="title">
+  <title id="title">创作接力 · Creator Relay — 把做法留下，让下一位接着做。</title>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.55" fill="#dbd6c6"/>
+    </pattern>
+    <g id="star">
+      <path d="M0-24 Q3-3 24 0 Q3 3 0 24 Q-3 3-24 0 Q-3-3 0-24Z"/>
+    </g>
+  </defs>
+  <rect width="1280" height="306" fill="#faf5e7"/>
+  <rect x="568" y="0" width="712" height="306" fill="url(#grid)"/>
+  <g fill="#192e39">
+    <g transform="translate(62 49)" fill="none" stroke-width="6" stroke-linecap="round">
+      <path d="M0 0h28l-9-9M28 0l-9 9" stroke="#e55136"/>
+      <path d="M34 0h17l-9-9M51 0l-9 9" stroke="#177869"/>
+    </g>
+    <text x="138" y="57" font-family="Arial" font-size="22" letter-spacing="5" font-weight="bold">CREATOR RELAY</text>
+    <text x="56" y="175" font-family="Microsoft YaHei" font-weight="bold" font-size="96" letter-spacing="7">创作接力</text>
+    <text x="62" y="251" font-family="Microsoft YaHei" font-size="32" letter-spacing="1">把做法留下，让下一位接着做。</text>
+  </g>
+  <g stroke="#192e39" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none">
+    <path d="M552 239 Q593 239 622 210 L743 89 Q773 59 823 59 H1164 Q1200 59 1200 95 V174 Q1200 210 1236 210 H1280" stroke="#7f9c8e" stroke-dasharray="7 11" stroke-width="3"/>
+    <g transform="translate(609 95) rotate(-11)">
+      <rect x="7" y="9" width="162" height="163" rx="16" fill="#192e39"/>
+      <rect width="162" height="163" rx="16" fill="#ffcf62"/>
+      <rect x="20" y="23" width="122" height="98" rx="7" fill="#fff9ea"/>
+      <circle cx="50" cy="50" r="11" fill="#ea6342" stroke="none"/>
+      <path d="M20 101l32-26 22 18 35-40 33 35v26q0 7-7 7H27q-7 0-7-7Z" fill="#32947d"/>
+      <path d="M22 142h59m12 0h17"/>
+    </g>
+    <g transform="translate(839 32) rotate(5)">
+      <rect x="7" y="9" width="162" height="163" rx="16" fill="#192e39"/>
+      <rect width="162" height="163" rx="16" fill="#f36d4c"/>
+      <path d="M29 47h104M29 82h104M29 117h104" stroke-width="6"/>
+      <g fill="#fff9ea"><circle cx="61" cy="47" r="12"/><circle cx="112" cy="82" r="12"/><circle cx="77" cy="117" r="12"/></g>
+    </g>
+    <g transform="translate(1027 107) rotate(-7)">
+      <rect x="7" y="9" width="162" height="163" rx="16" fill="#192e39"/>
+      <rect width="162" height="163" rx="16" fill="#64c4b4"/>
+      <path d="M81 84v42m-52-31 52 30 52-30" stroke-width="5"/>
+      <path d="m29 56 52-30 52 30-52 30Z" fill="#fff9ea"/>
+      <path d="m29 56 52 30v54l-52-30Z" fill="#ffcf62"/>
+      <path d="m81 86 52-30v54l-52 30Z" fill="#f36d4c"/>
+      <path d="m55 41 51 30v22" stroke-width="9" stroke="#192e39"/>
+    </g>
+    <path d="M772 251q56 43 114 0m-20 0h20v20M1019 54q35-36 88 2m-19 3 19-3-2-19" stroke-width="6"/>
+    <use href="#star" x="713" y="38" fill="#f36d4c" stroke-width="3"/>
+    <use href="#star" x="973" y="262" fill="#ffcf62" stroke-width="3"/>
+    <use href="#star" x="1210" y="66" fill="#fff9ea" stroke-width="3"/>
+  </g>
+</svg>
