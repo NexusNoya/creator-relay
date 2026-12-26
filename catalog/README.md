@@ -10,6 +10,7 @@
 
 | 项目 | 适合谁 / 能做什么 | 作者 | 使用条件 | 维护状态 | 来源与衍生 |
 | --- | --- | --- | --- | --- | --- |
+| [Golden · 双灯练习版](../projects/golden/README.md) | 用 Blender 对比底光和侧光，下载练习工程后可换成自己的模型 | Nexusnoya0 | [练习版 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 已完结 | [Golden 原帖（18+）](https://x.com/Nexusnoya0/status/2116524526108659803) · 重建布光，新增几何结和相机 |
 
 ## 工具
 
