@@ -22,6 +22,8 @@
 
 ## 第一次分享
 
+**用 Golden 看一遍投稿流程**　[看投稿人填了什么](https://github.com/NexusNoya/creator-relay/issues/1) → [看机器人提的 PR](https://github.com/NexusNoya/creator-relay/pull/2) → [预览表格中的一行](https://github.com/NexusNoya/creator-relay/blob/724243e8ad63f7e29b69e87b72696114d2818267/catalog/README.md#仓库关联表)
+
 1. **在自己的公开仓库发布项目。** 例如，做了一个 Blender 插件，就把代码和用法放到自己的仓库。大工程可以用自己的 GitHub Releases 或网盘。[大文件怎么发](docs/large-files.md)
 2. **填[分享项目表单](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)。** 保留标题里的 `[投稿]`，在后面写作品名。贴上 `https://github.com/用户名/仓库名`，介绍第一行用一句话写明用途，再补充用法、分工和使用条件。
 3. **等维护者收录。** 如果介绍是你写的，愿意用发帖账号署名，勾选表单末尾的自动提 PR 选项。机器人核对公开仓库和账号后，替你发起收录申请（PR）。维护者合并后，[仓库关联表](catalog/README.md#仓库关联表)就会多一行。不勾选也能投稿，由维护者手工整理。

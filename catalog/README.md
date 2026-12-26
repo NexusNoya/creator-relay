@@ -2,6 +2,8 @@
 
 ## 仓库关联表
 
+这里显示已合并的项目。[预览 Golden 示例行](https://github.com/NexusNoya/creator-relay/blob/724243e8ad63f7e29b69e87b72696114d2818267/catalog/README.md#仓库关联表) · [对照投稿帖](https://github.com/NexusNoya/creator-relay/issues/1) · [查看收录 PR](https://github.com/NexusNoya/creator-relay/pull/2)
+
 点项目名进入作者的仓库，点投稿人查看详细用法、主创和分工。新版本、问题反馈和工程改动都在原仓库处理。这里只保存介绍和链接。
 
 | 项目 | 分类 | 一句话介绍 | 下载 | 投稿与分工 |

@@ -4,6 +4,8 @@
 
 ## 直接用网页投稿
 
+第一次填可以对照 [Golden 示例帖](https://github.com/NexusNoya/creator-relay/issues/1)。示例借用本社区已有的仓库和练习包。投稿时请换成你自己的仓库首页。另见[自动生成的 PR](https://github.com/NexusNoya/creator-relay/pull/2/files)。
+
 1. 登录 GitHub，打开[分享项目](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)，保留标题开头的 `[投稿]`，在后面写作品名。选好分类，在「项目的公开 GitHub 仓库」里贴仓库首页地址 `https://github.com/用户名/仓库名`。纯文字笔记没有仓库可以留空。
 2. **介绍第一行用一句话写明用途**，这句话会显示在关联表中。另起一行写使用步骤和依赖。有下载包时，在「工程包下载地址、版本与大小」里单独一行贴公开 HTTPS 地址，再注明大小和版本。[大文件可以用 Releases 或网盘](docs/large-files.md)。
 3. 写出主创和分工，有联合创作人和贡献者就一起写。先确认每个人愿意公开的署名和贡献。代投请先获得同意，附原发布页。

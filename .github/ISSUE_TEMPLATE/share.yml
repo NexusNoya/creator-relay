@@ -7,6 +7,8 @@ body:
       value: |
         请保留标题开头的 **[投稿]**，在后面写作品名。提交后会生成公开投稿帖。
 
+        **第一次投稿？** [看 Golden 示例帖](https://github.com/NexusNoya/creator-relay/issues/1) · [看机器人生成的 PR](https://github.com/NexusNoya/creator-relay/pull/2)。填写时请换成你自己的项目和仓库地址。
+
         **已有自己的仓库？** [先看仓库关联表](https://github.com/NexusNoya/creator-relay/blob/main/catalog/README.md#仓库关联表)。填上仓库首页地址，收录后项目名就会指向你的仓库。原工程、版本和反馈仍由你管理。同一仓库只需关联一次。
 
         **想让机器人帮你提 PR？** 勾选末尾的署名同意。机器人会把你的介绍整理成表格中的一行，交给维护者检查后合并。没有独立仓库的笔记会放进分类文件夹。改原帖不会更新 PR，需补充时请在 PR 里留言。
