@@ -4,10 +4,18 @@
 
 目录维护者负责把介绍放进目录。插件、工程等放在作者自己的仓库时，由作者处理那里的改动。收到投错地方的修改，回复原项目的维护入口，请对方去那里提交。GitHub 不会自动转交。
 
-1. **看投稿。** 打开 [Issues](https://github.com/NexusNoya/creator-relay/issues) 找标题带「[投稿]」的帖子。直接改好目录的投稿在 [Pull requests](https://github.com/NexusNoya/creator-relay/pulls)。两种投稿都按下一步核对。
-2. **核对内容。** 检查公开链接能否打开，确认项目用途、第一步、署名分工、来源和维护入口。分开看项目与第三方素材的使用条件。缺少信息时在原帖集中询问，授权不明写「仅供参考」。疑似未获准分发的附件请投稿人先移除。核对时无需运行陌生脚本。
-3. **加入目录。** 表单投稿需要手动[编辑项目目录](https://github.com/NexusNoya/creator-relay/edit/main/catalog/README.md)，在对应分类下复制并填好下方模板，预览后点 **Commit changes** 保存。若收到的是 PR，点 **Files changed** 检查实际改动，确认无误后合并即可，不用再抄一遍。
-4. **回帖。** 打开[项目目录](../catalog/README.md)，复制新条目标题旁的链接，回复投稿人。表单投稿可以在回复后关闭 Issue，帖子和署名仍会保留。
+### 先看有没有 PR
+
+1. **找投稿。** 打开 [Pull requests](https://github.com/NexusNoya/creator-relay/pulls)。机器人代提的 PR 标题以 `[收录]` 开头，正文链接到原帖。投稿人也可以自己直接提 PR。
+2. **看实际改动。** 点 **Files changed**。自动投稿应只新增一份 `catalog/分类/编号-名称.md`。对照原帖核实链接、署名、来源、分工和维护入口，分别核对项目与第三方素材的使用条件。原帖后续编辑不会同步到 PR，有出入先在 PR 留言确认，改好再合并。无需运行陌生脚本。
+3. **保留投稿人的提交。** 确认目标分支是 `main`，在合并按钮旁的下拉菜单选择 **Create a merge commit**，再点 **Merge pull request** 和 **Confirm merge**。机器人不会自动批准或合并。
+4. **检查收录。** 从[项目目录](../catalog/README.md)进入对应分类文件夹，打开新文件。自动 PR 正文中的 `Closes #编号` 会在合并后关闭原投稿帖。已有精选仍在目录首页，无需把新文件再抄一遍。
+
+### 只有投稿帖怎么办？
+
+1. 打开 [Issues](https://github.com/NexusNoya/creator-relay/issues) 找 `[投稿]` 帖。先在 [Actions](https://github.com/NexusNoya/creator-relay/actions) 查看「生成投稿 PR」是否还在运行，再按原帖编号查找[全部 PR（含已关闭）](https://github.com/NexusNoya/creator-relay/pulls?q=is%3Apr) 和目录。已有 PR 就接着处理，避免重复收录。
+2. 投稿人没勾选自动提 PR，或自动处理失败且确认没有 PR 时，按上面的标准核对内容。缺少信息在原帖询问，授权不明写「仅供参考」。疑似未获准分发的附件请投稿人先移除。
+3. [编辑项目目录](https://github.com/NexusNoya/creator-relay/edit/main/catalog/README.md)，在对应分类下复制并填写下方模板，预览后点 **Commit changes** 保存。把条目链接回复给投稿人，再关闭 Issue。保留原帖和署名。
 
 ## 收录模板
 

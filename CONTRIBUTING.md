@@ -4,11 +4,17 @@
 
 ## 直接用网页投稿
 
-1. 登录 GitHub，打开[分享项目](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)，在标题里写作品名。
-2. 选一个最合适的分类。写出别人照着能做的第一步，附公开链接或直接把做法写在表单里。需要特定版本、插件或外部资源时，一起注明。
+1. 登录 GitHub，打开[分享项目](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)，保留标题开头的 `[投稿]`，在后面写作品名。
+2. 选一个最合适的分类。写出别人照着能做的第一步，直接贴公开的 HTTPS 地址。纯文字经验可以写在表单里。需要特定版本、插件或外部资源时，一起注明。
 3. 写出主创和分工，有联合创作人和贡献者就一起写。先确认每个人愿意公开的署名和贡献。代投请先获得同意，附原发布页。
 4. 改作请写原作者、原作链接和改动。分别写清代码、工程、素材的使用条件。不确定就写「待确认」。
-5. 选好维护状态，预览后提交。投稿会成为一条**公开**的 Issue（帖子）。维护者会在原帖核对信息，收录后回复目录位置。
+5. 选好维护状态，在「是否自动发起收录 PR？」决定是否勾选下面这项。预览后提交，投稿会成为一条**公开**的 Issue（帖子）。
+
+> 我撰写了这份介绍，同意按我的 GitHub 账号公开署名并自动发起收录 PR。
+
+**勾选后**，机器人核对账号，用首次投稿内容生成一份目录文件，代你发起合并请求（PR）。在 [Pull requests](https://github.com/NexusNoya/creator-relay/pulls) 中查找作品名或投稿编号。编辑原帖不会同步修改 PR，需要更正请在 PR 下留言。维护者合并后，从[目录](catalog/README.md)进入对应分类文件夹即可看到条目。
+
+**不勾选**，或没生成 PR 时，维护者会从[投稿帖](https://github.com/NexusNoya/creator-relay/issues)核对并手工收录。需要补充就在原帖留言，无需再投一次。
 
 工程留在作者自己的仓库或下载页，只需提交稳定的公开地址。分享前用未登录的窗口试一下链接。没有权利分发的素材，可以列出名称、获取方式和放置位置。
 
@@ -27,7 +33,11 @@
 
 **项目维护者**负责处理原项目的修改。请在表单里留下项目仓库或贡献指南的链接。工程仍由原作者保管，正常发新版无需向社区申请。外部项目的修改请在原仓库提出。
 
-**为什么发了帖，仓库侧栏的 Contributors 没多一个人？** GitHub 按仓库提交记录统计，单独的投稿帖不会计入。愿意直接改文档、教程或目录的朋友可以发起合并请求，使用关联自己 GitHub 账号的提交邮箱。无需在表单里公开邮箱。[GitHub 统计说明](https://docs.github.com/zh/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors)
+### 投稿后会出现在 Contributors 里吗？
+
+选择自动提 PR 时，**你是目录介绍的提交作者**，机器人代为提交。它使用 GitHub 提供的隐私邮箱（noreply），核对提交所关联的账号 ID 与发帖账号一致后才发起 PR。无需填写真实邮箱。
+
+GitHub 根据合入主分支的提交统计仓库贡献者。侧栏可能延迟更新，已有贡献者再次投稿不会重复计数。单独发帖或列在作品署名里，都不会自动计为仓库提交贡献。[GitHub 统计说明](https://docs.github.com/zh/repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors)
 
 ### 一份纯文字投稿可以有多短？
 

@@ -1,0 +1,27 @@
+name: 生成投稿 PR
+on:
+  issues:
+    types: [opened]
+permissions: {}
+concurrency:
+  group: catalog-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'NexusNoya/creator-relay' && startsWith(github.event.issue.title, '[投稿]') && github.event.sender.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: 核对投稿并生成目录条目
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/scripts/submit.mjs

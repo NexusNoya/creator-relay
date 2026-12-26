@@ -1,14 +1,18 @@
 # 项目目录
 
-[工程](#工程) · [工具](#工具) · [素材](#素材) · [工作流](#工作流) · [创作笔记](#创作笔记)
+**浏览已合并的投稿**　[工程](工程/) · [工具](工具/) · [素材](素材/) · [工作流](工作流/) · [创作笔记](创作笔记/)
+
+**本页精选**　[工程](#工程) · [工具](#工具) · [素材](#素材) · [工作流](#工作流) · [创作笔记](#创作笔记)
 
 [分享项目](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml) · [更正与接力](https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml)
 
 点项目名看使用说明，想帮忙修改就找条目下的「参与维护」。外部工程由原项目维护者审核改动。这里的教程、模板和目录可以[直接向本仓库提 PR](../CONTRIBUTING.md#第一次提-pr)。
 
-想找能继续做的项目，可以在本页搜索「求接力」。看到「仅供参考」时，修改或再发布前请先问作者。具体许可请看原发布页。
+新投稿合并后会出现在对应的分类文件夹里。每个文件是一篇介绍，文件名前的数字是投稿帖编号。找人一起完成的项目会标注「求接力」。看到「仅供参考」时，修改或再发布前请先问作者。具体许可请看原发布页。
 
 ## 工程
+
+[查看工程投稿 →](工程/)
 
 能打开、能拆解的作品源文件。缺少依赖也可以说明现状，邀请同好一起补齐。[分享工程 ↗](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)
 
@@ -25,9 +29,13 @@
 
 ## 工具
 
+[查看工具投稿 →](工具/)
+
 插件、脚本、独立程序。请注明运行环境和一个最小用例。[分享工具 ↗](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)
 
 ## 素材
+
+[查看素材投稿 →](素材/)
 
 模型、纹理、预设、可复制的模板。请区分能否用于成品和能否转发源文件。[分享素材 ↗](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)
 
@@ -53,6 +61,8 @@
 
 ## 工作流
 
+[查看工作流投稿 →](工作流/)
+
 从输入到输出的完整步骤，欢迎附上软件版本、节点图和关键参数。[分享工作流 ↗](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)
 
 ### [换个目录试开一次](../kit/reopen.md)
@@ -66,6 +76,8 @@
 - **参与维护**　[向本仓库提修改](https://github.com/NexusNoya/creator-relay/edit/main/kit/reopen.md) · [反馈与讨论](https://github.com/NexusNoya/creator-relay/discussions)
 
 ## 创作笔记
+
+[查看创作笔记投稿 →](创作笔记/)
 
 思路、实验结果、遇到的问题和解决办法。纯文字就可以投稿。[分享创作笔记 ↗](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)
 

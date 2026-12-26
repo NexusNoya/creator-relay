@@ -22,15 +22,15 @@
 
 ## 第一次分享
 
-**你来投稿 → 维护者收录 → 大家从目录找到你的作品。** 以分享一个 Blender 插件为例。
+**你填表 → 机器人代提收录申请（PR）→ 维护者检查并合并。** 以分享一个 Blender 插件为例。
 
-1. **你填表。** 登录 GitHub，打开[分享项目表单](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)，选「工具」。贴上插件链接，写清怎么用、谁做了什么、允许怎样改、去哪里反馈。只有经验也可以直接写下来。
-2. **维护者收录。** 提交后会生成一条[公开投稿帖（Issue）](https://github.com/NexusNoya/creator-relay/issues)。维护者核对链接、署名和使用条件，手动把介绍加入[项目目录](catalog/README.md)，再回帖告诉你收录位置。
-3. **你继续管理插件。** 大家点目录里的链接去原项目下载、反馈或提交改进。你决定是否接受改动。原链接和目录信息没变，发新版就不用再投稿。
+1. **介绍插件。** 登录 GitHub，打开[分享项目表单](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)。保留标题里的 `[投稿]`，在后面写插件名。选「工具」，贴上 HTTPS 链接，写清用法、分工、使用条件和反馈入口。
+2. **选择是否自动提 PR。** 如果介绍是你写的，愿意用发帖账号为这次提交署名，就勾选表单末尾的选项。提交后会生成[公开投稿帖](https://github.com/NexusNoya/creator-relay/issues)，机器人核对账号后替你发起 [PR](https://github.com/NexusNoya/creator-relay/pulls)。不勾选也能投稿，由维护者手工收录。
+3. **等维护者合并。** 合并后，大家就能在[项目目录](catalog/README.md#工具)的「工具」分类文件夹找到你的介绍。插件仍由你管理，大家去原项目下载、反馈或提交改进。目录信息没变，发新版就不用再投稿。
 
 发帖账号就是**投稿人**。主创、联合创作人和贡献者按实际分工署名，每人写一行「公开名字｜做了什么」。[看填写示例](CONTRIBUTING.md#署名怎么填)
 
-熟悉 GitHub 的朋友也可以[直接提 PR 增加目录条目](CONTRIBUTING.md#第一次提-pr)，两种方式选一种就行。**填表不会增加仓库侧栏的 Contributors 人数。** GitHub 根据本仓库的实际提交记录统计贡献者。
+填完表不用再提 PR。机器人只读取首次提交的内容，想改介绍请在对应 PR 下留言。熟悉 GitHub 的朋友也可以跳过表单，[直接提 PR](CONTRIBUTING.md#第一次提-pr)。
 
 ## 有改动，该交给谁？
 
