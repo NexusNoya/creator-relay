@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { prepare, fields, consent } from './preview.mjs';
+import { prepare, fields, consent, addRow } from './preview.mjs';
 import { submit } from './submit.mjs';
 
 // Run locally with Node 20+ from the repository. All API calls are simulated.
@@ -14,7 +14,9 @@ const user = { login: 'DemoWriter', id: 123456, type: 'User' };
 const repo = { id: 1512282549, full_name: 'NexusNoya/creator-relay', default_branch: 'main' };
 const values = [
   '工具',
+  '_No response_',
   'Blender 4.4 示例。\nhttps://example.org/blender',
+  'https://example.org/releases/v1\n版本 1 · 350 MB',
   'Luna｜建模',
   '张三｜布光',
   '_No response_',
@@ -36,7 +38,12 @@ function event(change = {}, n = 42) {
     issue: { user, number: n, state: 'open', title: '[投稿] 灯光测试', body },
   };
 }
-const card = prepare(event());
+let card = prepare(event());
+assert(
+  card.content.includes('## 工程包下载') &&
+    card.content.includes('<https://example.org/releases/v1>'),
+);
+assert(!prepare(event({ 3: '_No response_' })).content.includes('## 工程包下载'));
 assert(
   card.content.includes('张三｜布光') &&
     card.content.includes('[DemoWriter]') &&
@@ -50,17 +57,17 @@ assert.equal(prepare({ ...event(), sender: { ...user, id: 4 } }), null);
 assert.equal(prepare({ ...event(), action: 'edited' }), null);
 for (const change of [
   { 0: '../tool' },
-  { 1: '' },
   { 2: '' },
-  { 1: 'A\n### 虚假标题\n例子' },
-  { 8: '' },
-  { 9: 'ok' },
-  { 10: '- [ ] ' + consent },
+  { 4: '' },
+  { 2: 'A\n### 虚假标题\n例子' },
+  { 10: '' },
+  { 11: 'ok' },
+  { 12: '- [ ] ' + consent },
 ]) {
   assert.equal(prepare(event(change)), null);
 }
 const unusual = prepare(
-  event({ 1: '<img src=x> ![a](https://example.org/s.png) @member\n两行测试', 5: '其他账号' }),
+  event({ 2: '<img src=x> ![a](https://example.org/s.png) @member\n两行测试', 7: '其他账号' }),
 );
 assert.doesNotMatch(unusual.content, /<img|<script|@member/);
 assert.deepEqual(unusual.author, card.author);
@@ -100,7 +107,7 @@ async function fake(path, body) {
       author: { id: uid },
       parents: [{ sha: base }],
       commit: { tree: { sha: data.tree } },
-      files: [{ status: 'added', filename: card.path }],
+      files: [{ status: card.project ? 'modified' : 'added', filename: card.path }],
     };
   if (path === '/git/refs') {
     assert.equal(body.ref, 'refs/heads/submission/issue-42');
@@ -116,7 +123,7 @@ async function fake(path, body) {
   }
   assert.fail('Unexpected API call ' + path);
 }
-assert.match(await submit(event({ 10: '' }), base, fake), /无需/);
+assert.match(await submit(event({ 12: '' }), base, fake), /无需/);
 issue = { ...issue, body: 'changed' };
 assert.match(await submit(event(), base, fake), /已变化/);
 assert.equal(seen.length, 0);
@@ -136,19 +143,19 @@ console.log(
 
 const partial = event();
 partial.issue.body = partial.issue.body.replace(
-  '### ' + fields[4] + '\r\n\r\n_No response_\r\n\r\n',
+  '### ' + fields[6] + '\r\n\r\n_No response_\r\n\r\n',
   '',
 );
 assert.deepEqual(prepare(partial), card);
 const replay = event();
-replay.issue.body += '\n### ' + fields[10] + '\n- [x] ' + consent;
+replay.issue.body += '\n### ' + fields[12] + '\n- [x] ' + consent;
 assert.equal(prepare(replay), null);
 assert.equal(prepare({ ...event(), repository: { ...repo, id: 555 } }), null);
 assert.equal(
   prepare({ ...event(), issue: { ...event().issue, title: '[更正与接力] 请求' } }),
   null,
 );
-const manual = event({ 10: '- [ ] ' + consent });
+const manual = event({ 12: '- [ ] ' + consent });
 assert.equal(prepare(manual), null);
 assert.match(card.content, /<https:\/\/example.org\/blender>/);
 assert(!card.content.includes('users.noreply.github.com'));
@@ -158,4 +165,67 @@ assert.match(await submit(event(), base, fake), /PR #43/);
 assert.deepEqual(seen, ['/git/trees', '/pulls']);
 console.log(
   'OK · missing optional field, wrong event, manual submission and retry after interrupted PR creation.',
+);
+
+const index = fs.readFileSync(new URL('../../catalog/README.md', import.meta.url), 'utf8');
+const linked = event({
+  1: 'https://github.com/DemoWriter/lighting/',
+  2: '两盏灯 | 快速练习\n补充说明',
+  3: 'https://github.com/DemoWriter/lighting/releases/tag/v1',
+});
+card = prepare(linked);
+assert.equal(card.project, 'DemoWriter/lighting');
+assert.equal(card.path, 'catalog/README.md');
+card.content = addRow(index, card);
+assert.equal(card.content.split('\n').length, index.split('\n').length + 1);
+assert(card.content.includes('[灯光测试](https://github.com/DemoWriter/lighting)'));
+assert(card.content.includes('[下载](https://github.com/DemoWriter/lighting/releases/tag/v1)'));
+assert(!card.content.includes('补充说明'));
+assert(card.content.includes('两盏灯 ｜ 快速练习'));
+assert.equal(addRow(card.content, card), null);
+assert(
+  addRow(index, { ...card, download: '' }).includes(
+    '[发行版](https://github.com/DemoWriter/lighting/releases)',
+  ),
+);
+assert(
+  addRow(index, { ...card, download: 'https://example.org/dl' }).includes(
+    '[下载说明](https://github.com/NexusNoya/creator-relay/issues/42)',
+  ),
+);
+for (const bad of [
+  'https://example.com/a/b',
+  'https://github.com/name',
+  'https://github.com/a/b/tree/main',
+  'https://github.com/a/..',
+  'https://github.com/a/b?key=private',
+])
+  assert.equal(prepare(event({ 1: bad })), null);
+let visibility = 'private',
+  table = index;
+const repositoryApi = async (path, body, optional, target) => {
+  if (target) {
+    assert.equal(target, card.project);
+    assert.equal(path, '');
+    assert.equal(body, undefined);
+    return { private: visibility === 'private', visibility, full_name: target };
+  }
+  if (path === '/contents/catalog/README.md?ref=' + base)
+    return { encoding: 'base64', content: Buffer.from(table).toString('base64') };
+  return fake(path, body);
+};
+issue = linked.issue;
+seen = [];
+prs = [];
+ref = null;
+assert.match(await submit(linked, base, repositoryApi), /公开仓库/);
+visibility = 'public';
+table = card.content;
+assert.match(await submit(linked, base, repositoryApi), /已收录/);
+assert.equal(seen.length, 0);
+table = index;
+assert.match(await submit(linked, base, repositoryApi), /PR #43/);
+assert.deepEqual(seen, ['/git/trees', '/git/commits', '/git/refs', '/pulls']);
+console.log(
+  'OK · one-row repository PR, public root only, no write to target, duplicates, releases and external links.',
 );

@@ -1,10 +1,10 @@
 ![创作接力 · Creator Relay — 把做法留下，让下一位接着做。](assets/cover.png)
 
 <p align="center">
-  <strong><a href="catalog/README.md">浏览项目</a>　·　<a href="https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml">分享项目</a>　·　<a href="https://github.com/NexusNoya/creator-relay/discussions">聊创作，找搭档</a>　·　<a href="https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml">更正与接力</a></strong>
+  <strong><a href="catalog/README.md#仓库关联表">仓库关联表</a>　·　<a href="catalog/README.md">浏览项目</a>　·　<a href="https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml">分享项目</a>　·　<a href="https://github.com/NexusNoya/creator-relay/discussions">聊创作，找搭档</a>　·　<a href="https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml">更正与接力</a></strong>
 </p>
 
-**创作接力**收集同好做作品时用过的工程、工具和方法。你可以从一份源文件开始，也可以只带走一个思路。改出了新东西，欢迎回来告诉大家，你从哪里出发，又改了什么。
+**创作接力**把同好的工程、工具和做法放进一份公共目录。打开[仓库关联表](catalog/README.md#仓库关联表)，点项目名直达作者的仓库，点「投稿与分工」看谁做了什么。工程、代码和版本都由作者自己发布，社区只收录介绍和链接。
 
 > **拿一份工程试试**　[Golden · Blender 双灯练习](projects/golden/README.md)
 >
@@ -22,21 +22,23 @@
 
 ## 第一次分享
 
-**你填表 → 机器人代提收录申请（PR）→ 维护者检查并合并。** 以分享一个 Blender 插件为例。
+1. **在自己的公开仓库发布项目。** 例如，做了一个 Blender 插件，就把代码和用法放到自己的仓库。大工程可以用自己的 GitHub Releases 或网盘。[大文件怎么发](docs/large-files.md)
+2. **填[分享项目表单](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)。** 保留标题里的 `[投稿]`，在后面写作品名。贴上 `https://github.com/用户名/仓库名`，介绍第一行用一句话写明用途，再补充用法、分工和使用条件。
+3. **等维护者收录。** 如果介绍是你写的，愿意用发帖账号署名，勾选表单末尾的自动提 PR 选项。机器人核对公开仓库和账号后，替你发起收录申请（PR）。维护者合并后，[仓库关联表](catalog/README.md#仓库关联表)就会多一行。不勾选也能投稿，由维护者手工整理。
 
-1. **介绍插件。** 登录 GitHub，打开[分享项目表单](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)。保留标题里的 `[投稿]`，在后面写插件名。选「工具」，贴上 HTTPS 链接，写清用法、分工、使用条件和反馈入口。
-2. **选择是否自动提 PR。** 如果介绍是你写的，愿意用发帖账号为这次提交署名，就勾选表单末尾的选项。提交后会生成[公开投稿帖](https://github.com/NexusNoya/creator-relay/issues)，机器人核对账号后替你发起 [PR](https://github.com/NexusNoya/creator-relay/pulls)。不勾选也能投稿，由维护者手工收录。
-3. **等维护者合并。** 合并后，大家就能在[项目目录](catalog/README.md#工具)的「工具」分类文件夹找到你的介绍。插件仍由你管理，大家去原项目下载、反馈或提交改进。目录信息没变，发新版就不用再投稿。
+**只分享经验？** 仓库栏留空，直接写下做法。自动投稿合并后，笔记会出现在[项目目录](catalog/README.md)对应的分类文件夹里。
 
 发帖账号就是**投稿人**。主创、联合创作人和贡献者按实际分工署名，每人写一行「公开名字｜做了什么」。[看填写示例](CONTRIBUTING.md#署名怎么填)
 
-填完表不用再提 PR。机器人只读取首次提交的内容，想改介绍请在对应 PR 下留言。熟悉 GitHub 的朋友也可以跳过表单，[直接提 PR](CONTRIBUTING.md#第一次提-pr)。
+填完表不用再提 PR。机器人只读取首次提交的内容，想改介绍请在[对应 PR](https://github.com/NexusNoya/creator-relay/pulls) 下留言。熟悉 GitHub 的朋友也可以跳过表单，[直接提 PR](CONTRIBUTING.md#第一次提-pr)。
+
+每个仓库收录一次。发新版照常在自己的仓库操作，社区不会自动同步内容。目录信息有变化时再提交[更正](https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml)。
 
 ## 有改动，该交给谁？
 
 | 想做的事 | 到哪里提交 | 谁来处理 |
 | --- | --- | --- |
-| 修改别人的插件、工程或工具 | 点项目的「原项目」或「参与维护」，在那里提 PR 或反馈 | 该项目的维护者 |
+| 修改别人的插件、工程或工具 | 在关联表里点项目名，去原仓库提 PR 或反馈 | 该项目的维护者 |
 | 增加目录条目、纠正署名或更新链接 | [投稿](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml) 或 [更正](https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml) | 社区维护者 |
 | 直接改这里的教程、模板或目录 | [第一次提 PR](CONTRIBUTING.md#第一次提-pr) | 社区维护者 |
 

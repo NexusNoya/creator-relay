@@ -1,5 +1,5 @@
 name: 分享项目
-description: 分享工程、工具、素材、工作流或创作笔记。只有一段经验也欢迎。
+description: 把自己的公开 GitHub 仓库加入关联表，或分享一篇独立笔记。
 title: "[投稿] "
 body:
   - type: markdown
@@ -7,7 +7,11 @@ body:
       value: |
         请保留标题开头的 **[投稿]**，在后面写作品名。提交后会生成公开投稿帖。
 
-        **想让机器人帮你提 PR？** 在表单末尾勾选署名同意。机器人会用首次提交的文字生成一篇目录介绍，交给维护者检查后合并。改原帖不会更新 PR，需补充时请在 PR 里留言。
+        **已有自己的仓库？** [先看仓库关联表](https://github.com/NexusNoya/creator-relay/blob/main/catalog/README.md#仓库关联表)。填上仓库首页地址，收录后项目名就会指向你的仓库。原工程、版本和反馈仍由你管理。同一仓库只需关联一次。
+
+        **想让机器人帮你提 PR？** 勾选末尾的署名同意。机器人会把你的介绍整理成表格中的一行，交给维护者检查后合并。没有独立仓库的笔记会放进分类文件夹。改原帖不会更新 PR，需补充时请在 PR 里留言。
+
+        **工程超过 100 MB？** 先放到自己仓库的 Releases 或长期有效的网盘，再把链接贴在下方。[大文件投稿步骤](https://github.com/NexusNoya/creator-relay/blob/main/docs/large-files.md)
 
         **投稿会公开显示。** 发帖的 GitHub 账号会记为投稿人。请先确认分享权限和每位参与者愿意公开的署名与分工，别贴私密信息。
 
@@ -24,16 +28,30 @@ body:
         - 创作笔记
     validations:
       required: true
+  - type: input
+    id: repository
+    attributes:
+      label: 项目的公开 GitHub 仓库
+      description: 请复制自己项目的仓库首页网址，别填个人主页、子目录或下载地址。没有仓库的笔记可留空。
+      placeholder: https://github.com/用户名/仓库名
   - type: textarea
     id: start
     attributes:
       label: 能用它做什么？怎么开始？
-      description: 直接贴以 https:// 开头的公开网址，或用纯文字写下做法。请注明软件、版本和插件。不要用三级标题分段。
+      description: 第一行用一句话介绍项目，会显示在表里。第二行起写上手方法、软件版本等。只写笔记也可以。不要用三级标题分段。
       placeholder: |
         这份笔记教你在 Blender 4.2 里做循环动画。
         在第 1 帧和第 25 帧设相同的姿势，在第 13 帧换个姿势。播放第 1 到 24 帧，避免首尾重复。
     validations:
       required: true
+  - type: textarea
+    id: download
+    attributes:
+      label: 工程包下载地址、版本与大小
+      description: 使用自己仓库的 Releases 时可留空，默认链接到发行版列表。其他下载地址请单独一行贴公开 HTTPS 网址。GitHub Releases 每个附件须小于 2 GiB。
+      placeholder: |
+        https://github.com/NexusNoya/creator-relay/releases/tag/golden-lights-v1.0
+        Golden-Lights-v1.0.zip · 约 2.3 MB · Blender 4.4.3
   - type: textarea
     id: credit
     attributes:

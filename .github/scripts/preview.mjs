@@ -1,7 +1,9 @@
 // Offline conversion. Read the GitHub event as data, never as a command or a path.
 export const fields = [
   '最适合放在哪一类？',
+  '项目的公开 GitHub 仓库',
   '能用它做什么？怎么开始？',
+  '工程包下载地址、版本与大小',
   '主创及各自的贡献',
   '联合创作人及各自的贡献',
   '贡献者及各自的贡献',
@@ -18,6 +20,54 @@ const statuses = new Set(['维护中', '已完结', '求接力', '暂停维护']
 
 function literal(s) {
   return s.replace(/[&<>`*_{}[\]()#+!~@|:$^\\]/gu, (ch) => '&#' + ch.codePointAt(0) + ';');
+}
+
+// Only a GitHub root URL can select the table route. Never fetch a submitted URL.
+function repositoryName(url) {
+  const match = /^https:\/\/github\.com\/([a-z0-9][a-z0-9-]{0,38})\/([a-z0-9_.-]{1,100})\/?$/i.exec(
+    url,
+  );
+  if (!match) return null;
+  const name = match[2].replace(/\.git$/i, '');
+  return name && !/^\.+$/.test(name) ? match[1] + '/' + name : null;
+}
+
+function linkLabel(value, limit) {
+  const chars = [...value];
+  const shortened = chars.length > limit ? chars.slice(0, limit).join('') + '…' : value;
+  return literal(shortened).replaceAll('&#124;', '｜');
+}
+
+export function addRow(table, card) {
+  const end = '<!-- end-repositories -->';
+  const parts = table.split(end);
+  if (parts.length !== 2 || !parts[0].endsWith('|\n')) throw new Error('找不到仓库关联表末尾');
+  const root = 'https://github.com/' + card.project;
+  if (parts[0].toLowerCase().includes('](' + root.toLowerCase() + ')')) return null;
+  // A release on this exact repository may be linked directly. Third-party
+  // hosts stay visible in the original post instead of behind a download button.
+  const release = card.download
+    .split('\n')
+    .map((s) => s.trim())
+    .find(
+      (s) =>
+        s.startsWith(root + '/releases/') &&
+        /^[a-z0-9/_+.-]+$/i.test(s.slice(root.length)) &&
+        !s.includes('/../'),
+    );
+  const download = !card.download
+    ? '[发行版](' + root + '/releases)'
+    : release
+      ? '[下载](' + release + ')'
+      : '[下载说明](' + card.issueUrl + ')';
+  const row = [
+    '[' + linkLabel(card.title, 55) + '](' + root + ')',
+    card.category,
+    linkLabel(card.summary, 90),
+    download,
+    '[' + card.author.name + '](' + card.issueUrl + ')',
+  ];
+  return parts[0] + '| ' + row.join(' | ') + ' |\n' + end + parts[1];
 }
 
 // Preserve plain HTTPS addresses. No HTML, images or user-supplied Markdown formatting.
@@ -89,8 +139,21 @@ export function prepare(event) {
     const s = body.slice(h.index + h[0].length, headings[i + 1]?.index).trim();
     if (s !== '_No response_') values[field] = s;
   }
-  const [category, start, creator, joint, helpers, work, owner, origin, license, status, choice] =
-    values;
+  const [
+    category,
+    repoLink,
+    start,
+    download,
+    creator,
+    joint,
+    helpers,
+    work,
+    owner,
+    origin,
+    license,
+    status,
+    choice,
+  ] = values;
   if (
     !categories.has(category) ||
     !statuses.has(status) ||
@@ -103,7 +166,24 @@ export function prepare(event) {
   const snippet =
     [...title.replace(/[^\p{L}\p{N} _-]+/gu, ' ').trim()].slice(0, 32).join('').trim() || '作品';
   const url = 'https://github.com/' + repository.full_name + '/issues/' + number;
+  const author = { name: login, email: id + '+' + login + '@users.noreply.github.com' };
+  const common = { number, id, category, snippet, branch: 'submission/issue-' + number, author };
+  if (repoLink) {
+    const project = repositoryName(repoLink);
+    if (!project) return null;
+    return {
+      ...common,
+      project,
+      title,
+      summary: start.split('\n')[0],
+      issueUrl: url,
+      download,
+      path: 'catalog/README.md',
+    };
+  }
   const lines = ['# ' + literal(title), category + ' · ' + status, text(start)];
+  if (download) lines.push('## 工程包下载', text(download));
+  lines.push('## 署名与分工');
   for (const [label, content] of [
     ['主创', creator],
     ['联合创作人', joint],
@@ -121,13 +201,8 @@ export function prepare(event) {
     '[投稿原文](' + url + ') · [返回目录](../README.md)',
   );
   return {
-    number,
-    id,
-    category,
-    snippet,
-    branch: 'submission/issue-' + number,
+    ...common,
     path: 'catalog/' + category + '/' + String(number).padStart(6, '0') + '-' + snippet + '.md',
     content: lines.join('\n\n') + '\n',
-    author: { name: login, email: id + '+' + login + '@users.noreply.github.com' },
   };
 }

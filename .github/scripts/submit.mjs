@@ -1,15 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { prepare } from './preview.mjs';
+import { prepare, addRow } from './preview.mjs';
 
 const repo = 'NexusNoya/creator-relay';
-async function github(path, body, optional = false) {
-  const response = await fetch('https://api.github.com/repos/' + repo + path, {
+async function github(path, body, optional = false, target = repo) {
+  if (target !== repo && body) throw new Error('只能向社区仓库写入');
+  const response = await fetch('https://api.github.com/repos/' + target + path, {
     method: body ? 'POST' : 'GET',
     redirect: 'error',
     headers: {
       Accept: 'application/vnd.github+json',
-      Authorization: 'Bearer ' + process.env.GITHUB_TOKEN,
+      ...(target === repo ? { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN } : {}),
       'Content-Type': 'application/json',
     },
     body: body ? JSON.stringify(body) : undefined,
@@ -24,7 +25,7 @@ export async function submit(event, base, api = github) {
   const card = prepare(event);
   if (!card) return '无需自动收录';
   if (!/^[0-9a-f]{40}$/.test(base)) throw new Error('无法核对事件版本');
-  const { number, branch, category, author, path, content, id } = card;
+  const { number, branch, category, author, path, id } = card;
   const issue = await api('/issues/' + number);
   if (
     issue.state !== 'open' ||
@@ -37,8 +38,23 @@ export async function submit(event, base, api = github) {
   const prs = await api('/pulls?state=all&head=' + encodeURIComponent('NexusNoya:' + branch));
   if (prs.length) return '本次投稿已有 PR';
 
-  // Never update a branch or replace an existing file. A retry can reuse
-  // a previously created branch only if its exact tree and parent match.
+  let content = card.content;
+  if (card.project) {
+    const target = await api('', undefined, true, card.project);
+    if (
+      !target ||
+      target.private !== false ||
+      target.visibility !== 'public' ||
+      target.full_name.toLowerCase() !== card.project.toLowerCase()
+    )
+      return '请核实公开仓库首页网址';
+    card.project = target.full_name;
+    const index = await api('/contents/catalog/README.md?ref=' + base);
+    if (index.encoding !== 'base64') throw new Error('目录读取失败');
+    content = addRow(Buffer.from(index.content, 'base64').toString('utf8'), card);
+    if (!content) return '该仓库已收录，请走更正流程';
+  }
+  // A retry can reuse a branch only if its exact tree, author and parent match.
   const parent = await api('/git/commits/' + base);
   const tree = await api('/git/trees', {
     base_tree: parent.tree.sha,
@@ -67,7 +83,7 @@ export async function submit(event, base, api = github) {
     check.parents.length !== 1 ||
     check.parents[0].sha !== base ||
     check.files?.length !== 1 ||
-    check.files[0].status !== 'added' ||
+    check.files[0].status !== (card.project ? 'modified' : 'added') ||
     check.files[0].filename !== path
   ) {
     throw new Error('GitHub 未确认投稿人或目录变更，请人工核对。');
@@ -91,6 +107,9 @@ export async function submit(event, base, api = github) {
         '/' +
         path.split('/').map(encodeURIComponent).join('/') +
         ')',
+      card.project
+        ? '仅增加一行仓库关联。请核对原仓库和投稿人的关系。工程文件保留在原仓库。'
+        : '本次新增一篇独立投稿。',
       '机器人根据首次投稿生成目录条目，GitHub 已将这次提交关联到发帖账号。',
       '请在 **Files changed** 核对实际内容、署名、授权和维护入口。原帖后续编辑不会自动同步。',
       '收录时请选 **Create a merge commit**，保留投稿人的原始提交。',
