@@ -3,7 +3,9 @@
 这份模板沿用[随包说明](handoff.md)的上手步骤，增加原作版本、保留部分和改动对照。先核对原作许可，再决定能发完整文件、补丁，还是只写思路。
 
 ```text
-新版本名称 / 作者 / 反馈入口：
+新版本名称 / 反馈入口：
+新版主创、联合创作人及贡献者（角色、姓名、做了什么，每人一行）：
+投稿人及投稿工作：
 原作名称 / 作者 / 原始发布页：
 基于哪个版本（版本号、日期或提交）：
 原许可及需要保留的声明：
@@ -24,3 +26,12 @@
 例如，「加入低配预览」可以写成「默认加载低分辨率贴图，方便在小显存设备上摆镜头。最终渲染前要手动切回原版贴图」。
 
 [模板使用说明](README.md) · [分享改作](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)
+
+## 署名与分工
+
+| 身份 | 署名 | 做了什么 |
+| --- | --- | --- |
+| 主创 | 创作接力 | 在随包说明上增补版本对照、改动原因和原作署名。 |
+| 投稿人 | 创作接力 | 整理改作示例，关联原模板与新版本。 |
+
+[修改这份说明](https://github.com/NexusNoya/creator-relay/edit/main/kit/remix.md) · [更正或补充署名](https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml)

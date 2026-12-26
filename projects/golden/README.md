@@ -8,6 +8,16 @@
 
 *练习场景实渲。下载包里有可编辑的 Blender 工程、对照图和中文说明，不含原作人物、第三方贴图或插件。*
 
+## 署名与分工
+
+| 身份 | 署名 | 做了什么 |
+| --- | --- | --- |
+| 主创 | [NexusNoya](https://github.com/NexusNoya)（原作署名 Nexusnoya0） | 创作 Golden 原场景，设计下方白光与侧面暖光的双灯布置。 |
+| 贡献者 | 创作接力 | 重建练习场景，制作几何结、相机、单灯对照图和教程。 |
+| 投稿人 | [NexusNoya](https://github.com/NexusNoya) | 提供原工程与发布出处，确认独立练习版的公开范围。 |
+
+[修改练习版教程](https://github.com/NexusNoya/creator-relay/edit/main/projects/golden/README.md) · [更正或补充署名](https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml)
+
 ## 第一次打开
 
 1. 点上方的**下载双灯练习包**，解压后用 Blender 打开 `Golden-Lights.blend`。本版用 Blender 4.4.3 制作并测试。

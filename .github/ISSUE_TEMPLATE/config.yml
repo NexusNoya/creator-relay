@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: 想修改某个项目或反馈故障？
+    url: https://github.com/NexusNoya/creator-relay/blob/main/catalog/README.md
+    about: 在目录中找到原项目的维护入口，向对应的作者提交改动或反馈。
   - name: 聊创作、提需求、找搭档
     url: https://github.com/NexusNoya/creator-relay/discussions
     about: 还没准备好投稿？来交流区说说你的想法，或聊聊你遇到的难题。

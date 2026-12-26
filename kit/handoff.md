@@ -4,7 +4,11 @@
 
 ```text
 作品名 / 版本：
-作者 / 反馈入口：
+主创及分工（每人一行）：
+联合创作人及分工：
+贡献者及分工：
+投稿人及投稿工作：
+反馈入口：
 这份工程能做什么：
 
 1. 准备什么软件、版本和插件：
@@ -23,3 +27,12 @@
 发布前可以[换个目录试开一次](reopen.md)。如果工程来自别人的作品，请补上[改作记录](remix.md)。
 
 [模板使用说明](README.md) · [分享项目](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)
+
+## 署名与分工
+
+| 身份 | 署名 | 做了什么 |
+| --- | --- | --- |
+| 主创 | 创作接力 | 设计软件依赖、入口文件、预期结果和授权说明模板。 |
+| 投稿人 | 创作接力 | 整理可复制模板和示例，收入社区工具包。 |
+
+[修改这份说明](https://github.com/NexusNoya/creator-relay/edit/main/kit/handoff.md) · [更正或补充署名](https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml)

@@ -19,3 +19,12 @@
 ```
 
 [模板使用说明](README.md) · [返回项目目录](../catalog/README.md)
+
+## 署名与分工
+
+| 身份 | 署名 | 做了什么 |
+| --- | --- | --- |
+| 主创 | 创作接力 | 整理异地试开、检查外链和复测发布包的步骤。 |
+| 投稿人 | 创作接力 | 编排试开记录和复测流程，收入社区工具包。 |
+
+[修改这份说明](https://github.com/NexusNoya/creator-relay/edit/main/kit/reopen.md) · [更正或补充署名](https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml)

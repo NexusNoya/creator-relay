@@ -5,9 +5,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        请在标题里写上作品名。可以直接在下方写教程，无需建仓库，也不用承诺持续更新。
+        请在标题里写上作品名。提交后生成公开投稿帖，收录后才在目录展示署名。填表不会增加仓库侧栏的 Contributors 人数。
 
-        **投稿会公开显示。** 只分享有权公开的内容，别贴密钥、私密链接或个人联系方式。
+        **投稿会公开显示。** 发帖的 GitHub 账号会记为投稿人。请先确认分享权限和每位参与者愿意公开的署名与分工，别贴私密信息。
+
+        署名每人一行，写「公开名字｜做了什么」，可在行末附 GitHub 用户名。没有账号也能署名。
   - type: dropdown
     id: category
     attributes:
@@ -30,11 +32,40 @@ body:
         在第 1 帧和第 25 帧设相同的姿势，在第 13 帧换个姿势。播放第 1 到 24 帧，避免首尾重复。
     validations:
       required: true
-  - type: input
+  - type: textarea
     id: credit
     attributes:
-      label: 怎么署名和联系作者？
-      description: 自己的作品可留空，默认署你的 GitHub 用户名，通过本帖交流。代投请写原作者和公开主页，许可和维护意愿以作者公开声明为准。
+      label: 主创及各自的贡献
+      description: 独立完成时写自己即可。可以有多位主创。代投请写实际主创，附原发布页以便核对。
+      placeholder: 小叶｜设计动作，制作循环动画
+    validations:
+      required: true
+  - type: textarea
+    id: coauthors
+    attributes:
+      label: 联合创作人及各自的贡献
+      description: 和主创一起完成作品的伙伴。没有可跳过。
+      placeholder: |
+        小河｜搭建场景，设计灯光
+        阿岚｜制作角色材质
+  - type: textarea
+    id: contributors
+    attributes:
+      label: 贡献者及各自的贡献
+      description: 参与测试、翻译、整理文档等工作的伙伴。引用过的作品请另填在来源栏。
+      placeholder: 阿松｜在两台电脑上测试，补充导出步骤
+  - type: input
+    id: submission
+    attributes:
+      label: 投稿人做了什么？
+      description: 留空记为「提交项目与说明」。若也参与创作，请在上面的对应角色中再写明分工。
+      placeholder: 整理了操作截图，代团队提交
+  - type: textarea
+    id: maintenance
+    attributes:
+      label: 谁负责原项目？修改交到哪里？
+      description: 有独立仓库时，请写维护者、负责内容和仓库或贡献指南链接。别人改工程直接向那里提 PR。没有仓库可写公开反馈入口，纯笔记可留空。
+      placeholder: 小河负责插件版本与合并，阿岚负责文档。请附原仓库链接。
   - type: textarea
     id: origin
     attributes:
@@ -52,7 +83,7 @@ body:
     id: status
     attributes:
       label: 当前状态
-      description: 代投时若作者未说明维护状态，请先向作者确认，或去交流区推荐。
+      description: 代投请以作者公开说明为准，不确定就先问作者。
       options:
         - 维护中
         - 已完结
