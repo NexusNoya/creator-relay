@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { prepare, fields, consent, addRow } from './preview.mjs';
+import { prepare, fields, autoPr, addRow } from './preview.mjs';
 import { submit } from './submit.mjs';
 
 // Run locally with Node 20+ from the repository. All API calls are simulated.
@@ -9,7 +9,13 @@ assert.deepEqual(
   [...form.matchAll(/^      label: (.+)$/gm)].map((m) => m[1]),
   fields,
 );
-assert(form.includes('- label: ' + consent));
+const autoField = form.split('  - type: dropdown').find((field) => field.includes('id: auto_pr'));
+assert(autoField);
+const options = [...autoField.matchAll(/^        - (.+)$/gm)].map((m) => m[1]);
+const defaultIndex = autoField.match(/^      default: (\d+)$/m)?.[1];
+assert.deepEqual(options, [autoPr, '只发帖，由维护者手动收录']);
+assert.equal(options[defaultIndex], autoPr);
+const legacyConsent = '我撰写了这份介绍，同意按我的 GitHub 账号公开署名并自动发起收录 PR。';
 const user = { login: 'DemoWriter', id: 123456, type: 'User' };
 const repo = { id: 1512282549, full_name: 'NexusNoya/creator-relay', default_branch: 'main' };
 const values = [
@@ -25,7 +31,7 @@ const values = [
   '_No response_',
   '允许署名改编',
   '维护中',
-  '- [x] ' + consent,
+  options[defaultIndex],
 ];
 function event(change = {}, n = 42) {
   const body = fields
@@ -53,6 +59,9 @@ assert.equal(card.author.name, user.login);
 assert.equal(card.author.email, '123456+DemoWriter@users.noreply.github.com');
 assert.notEqual(card.path, prepare(event({}, 43)).path);
 assert.deepEqual(prepare(event()), card);
+for (const mark of ['x', 'X']) {
+  assert.deepEqual(prepare(event({ 12: '- [' + mark + '] ' + legacyConsent })), card);
+}
 assert.equal(prepare({ ...event(), sender: { ...user, id: 4 } }), null);
 assert.equal(prepare({ ...event(), action: 'edited' }), null);
 for (const change of [
@@ -62,7 +71,9 @@ for (const change of [
   { 2: 'A\n### 虚假标题\n例子' },
   { 10: '' },
   { 11: 'ok' },
-  { 12: '- [ ] ' + consent },
+  { 12: '- [ ] ' + legacyConsent },
+  { 12: '_No response_' },
+  { 12: '其他' },
 ]) {
   assert.equal(prepare(event(change)), null);
 }
@@ -123,7 +134,12 @@ async function fake(path, body) {
   }
   assert.fail('Unexpected API call ' + path);
 }
-assert.match(await submit(event({ 12: '' }), base, fake), /无需/);
+const noCalls = () => assert.fail('Manual or missing selection must not call GitHub');
+const noChoice = event();
+noChoice.issue.body = noChoice.issue.body.split('### ' + fields[12])[0];
+for (const skipped of [event({ 12: '' }), noChoice, event({ 12: options[1] })]) {
+  assert.match(await submit(skipped, base, noCalls), /无需/);
+}
 issue = { ...issue, body: 'changed' };
 assert.match(await submit(event(), base, fake), /已变化/);
 assert.equal(seen.length, 0);
@@ -148,14 +164,14 @@ partial.issue.body = partial.issue.body.replace(
 );
 assert.deepEqual(prepare(partial), card);
 const replay = event();
-replay.issue.body += '\n### ' + fields[12] + '\n- [x] ' + consent;
+replay.issue.body += '\n### ' + fields[12] + '\n' + autoPr;
 assert.equal(prepare(replay), null);
 assert.equal(prepare({ ...event(), repository: { ...repo, id: 555 } }), null);
 assert.equal(
   prepare({ ...event(), issue: { ...event().issue, title: '[更正与接力] 请求' } }),
   null,
 );
-const manual = event({ 12: '- [ ] ' + consent });
+const manual = event({ 12: options[1] });
 assert.equal(prepare(manual), null);
 assert.match(card.content, /<https:\/\/example.org\/blender>/);
 assert(!card.content.includes('users.noreply.github.com'));

@@ -14,7 +14,11 @@ export const fields = [
   '当前状态',
   '是否自动发起收录 PR？',
 ];
-export const consent = '我撰写了这份介绍，同意按我的 GitHub 账号公开署名并自动发起收录 PR。';
+export const autoPr = '自动提 PR（用我的 GitHub 账号公开署名）';
+// Previously opened form tabs can still send the original opt-in checkbox.
+// Missing or unfamiliar values must never imply permission to post a PR.
+const legacyConsent = '我撰写了这份介绍，同意按我的 GitHub 账号公开署名并自动发起收录 PR。';
+const automaticChoices = new Set([autoPr, '- [x] ' + legacyConsent, '- [X] ' + legacyConsent]);
 const categories = new Set(['工程', '工具', '素材', '工作流', '创作笔记']);
 const statuses = new Set(['维护中', '已完结', '求接力', '暂停维护']);
 
@@ -160,7 +164,7 @@ export function prepare(event) {
     !start ||
     !creator ||
     !license ||
-    !['- [x] ' + consent, '- [X] ' + consent].includes(choice)
+    !automaticChoices.has(choice)
   )
     return null;
   const snippet =

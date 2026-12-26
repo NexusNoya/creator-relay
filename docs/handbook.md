@@ -17,7 +17,7 @@
 
 1. 打开 [Issues](https://github.com/NexusNoya/creator-relay/issues) 找 `[投稿]` 帖。先在 [Actions](https://github.com/NexusNoya/creator-relay/actions) 查看「生成投稿 PR」是否还在运行，再按原帖编号查找[全部 PR（含已关闭）](https://github.com/NexusNoya/creator-relay/pulls?q=is%3Apr) 和目录。已有 PR 就接着处理，避免重复收录。
 2. 检查仓库是否公开、地址是否为 `https://github.com/用户名/仓库名`，有没有误填文件页或发布页。已收录的仓库走更正。缺信息就在原帖询问，授权不明写「仅供参考」。疑似未获准分发的附件请投稿人先移除。
-3. 未勾选自动提 PR，或自动处理失败且确认没有 PR 时，按上面标准核对后[编辑目录](https://github.com/NexusNoya/creator-relay/edit/main/catalog/README.md)。套用下方模板，预览后提交到新分支，发起 PR。合并后回复条目链接，确认原帖已关闭。
+3. 表单默认自动提 PR。投稿人改选「只发帖，由维护者手动收录」，或自动处理失败且确认没有 PR 时，按上面标准核对后[编辑目录](https://github.com/NexusNoya/creator-relay/edit/main/catalog/README.md)。套用下方模板，保留原投稿人，用自己的账号提交到新分支并发起 PR。合并后回复条目链接，确认原帖已关闭。
 
 ## 收录模板
 

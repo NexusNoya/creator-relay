@@ -5,13 +5,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        请保留标题开头的 **[投稿]**，在后面写作品名。提交后会生成公开投稿帖。
+        请保留标题开头的 **[投稿]**，在后面写作品名。**默认自动提 PR**，机器人会用发帖账号为目录介绍公开署名。只想发帖或代发别人写好的介绍，请在表单末尾选择「只发帖，由维护者手动收录」。
 
         **第一次投稿？** [看 Golden 示例帖](https://github.com/NexusNoya/creator-relay/issues/1) · [看机器人生成的 PR](https://github.com/NexusNoya/creator-relay/pull/2)。填写时请换成你自己的项目和仓库地址。
 
         **已有自己的仓库？** [先看仓库关联表](https://github.com/NexusNoya/creator-relay/blob/main/catalog/README.md#仓库关联表)。填上仓库首页地址，收录后项目名就会指向你的仓库。原工程、版本和反馈仍由你管理。同一仓库只需关联一次。
 
-        **想让机器人帮你提 PR？** 勾选末尾的署名同意。机器人会把你的介绍整理成表格中的一行，交给维护者检查后合并。没有独立仓库的笔记会放进分类文件夹。改原帖不会更新 PR，需补充时请在 PR 里留言。
+        **自动提 PR 时**，机器人会把你的仓库介绍整理成表格中的一行，交给维护者检查后合并。没有独立仓库的笔记会放进分类文件夹。改原帖不会更新 PR，需补充时请在 PR 里留言。
 
         **工程超过 100 MB？** 先放到自己仓库的 Releases 或长期有效的网盘，再把链接贴在下方。[大文件投稿步骤](https://github.com/NexusNoya/creator-relay/blob/main/docs/large-files.md)
 
@@ -113,11 +113,14 @@ body:
         - 暂停维护
     validations:
       required: true
-  - type: checkboxes
+  - type: dropdown
     id: auto_pr
     attributes:
       label: 是否自动发起收录 PR？
-      description: 勾选后，机器人会使用你在 GitHub 的公开账号和隐私邮箱，把你记为目录介绍的提交作者。分支和提交记录会公开。无需填写邮箱。留空则只发帖，交给维护者手动收录。
+      description: 如果介绍是你写的，保留默认选项即可。机器人会用你的 GitHub 账号和隐私邮箱将你记为提交作者，分支和提交记录会公开。选「只发帖」仍会生成公开投稿帖，但不会自动提 PR。
       options:
-        - label: 我撰写了这份介绍，同意按我的 GitHub 账号公开署名并自动发起收录 PR。
-          required: false
+        - 自动提 PR（用我的 GitHub 账号公开署名）
+        - 只发帖，由维护者手动收录
+      default: 0
+    validations:
+      required: true

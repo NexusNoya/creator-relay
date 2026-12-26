@@ -4,19 +4,20 @@
 
 ## 直接用网页投稿
 
-第一次填可以对照 [Golden 示例帖](https://github.com/NexusNoya/creator-relay/issues/1)。示例借用本社区已有的仓库和练习包。投稿时请换成你自己的仓库首页。另见[自动生成的 PR](https://github.com/NexusNoya/creator-relay/pull/2/files)。
+第一次填可以对照 [Golden 示例帖](https://github.com/NexusNoya/creator-relay/issues/1)和[自动生成的 PR](https://github.com/NexusNoya/creator-relay/pull/2/files)。示例用了社区仓库和旧版表单，投稿时请换成你自己的仓库首页。新版表单默认自动提 PR。
 
 1. 登录 GitHub，打开[分享项目](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml)，保留标题开头的 `[投稿]`，在后面写作品名。选好分类，在「项目的公开 GitHub 仓库」里贴仓库首页地址 `https://github.com/用户名/仓库名`。纯文字笔记没有仓库可以留空。
 2. **介绍第一行用一句话写明用途**，这句话会显示在关联表中。另起一行写使用步骤和依赖。有下载包时，在「工程包下载地址、版本与大小」里单独一行贴公开 HTTPS 地址，再注明大小和版本。[大文件可以用 Releases 或网盘](docs/large-files.md)。
 3. 写出主创和分工，有联合创作人和贡献者就一起写。先确认每个人愿意公开的署名和贡献。代投请先获得同意，附原发布页。
 4. 改作请写原作者、原作链接和改动。分别写清代码、工程、素材的使用条件。不确定就写「待确认」。
-5. 选好维护状态，在「是否自动发起收录 PR？」决定是否勾选下面这项。预览后提交，投稿会成为一条**公开**的 Issue（帖子）。
+5. 选好维护状态，确认「是否自动发起收录 PR？」的选项，预览后提交。两种方式都会生成**公开的投稿帖（Issue）**，显示发帖账号。
 
-> 我撰写了这份介绍，同意按我的 GitHub 账号公开署名并自动发起收录 PR。
+- **自动提 PR（用我的 GitHub 账号公开署名）**　默认选项。介绍是你写的，也愿意公开署名，就直接提交。机器人核对账号和你填写的公开仓库，代你发起合并请求（PR）。
+- **只发帖，由维护者手动收录**　代发他人写好的介绍，或不想成为目录介绍的提交作者时，请选这一项。
 
-**勾选后**，机器人核对账号和你填写的公开仓库，代你发起合并请求（PR）。维护者合并后，仓库投稿会在[关联表](catalog/README.md#仓库关联表)新增一行。点项目名进入原仓库，点投稿人查看原帖和分工。没有仓库的笔记会单独收录在[目录](catalog/README.md)的分类文件夹里。
+维护者审核合并后，仓库投稿会在[关联表](catalog/README.md#仓库关联表)新增一行。点项目名进入原仓库，点投稿人查看原帖和分工。没有仓库的笔记会单独收录在[目录](catalog/README.md)的分类文件夹里。
 
-机器人只读取首次提交的内容。想补充或更正，请在 [Pull requests](https://github.com/NexusNoya/creator-relay/pulls) 找到对应 PR 后留言。**不勾选或没生成 PR 时**，维护者会手工核对，有补充就在[原投稿帖](https://github.com/NexusNoya/creator-relay/issues)留言，无需再投一次。
+机器人只读取首次提交的内容。想补充或更正，请在 [Pull requests](https://github.com/NexusNoya/creator-relay/pulls) 找到对应 PR 后留言。选择「只发帖」或没生成 PR 时，请在[原投稿帖](https://github.com/NexusNoya/creator-relay/issues)留言，无需再投一次。
 
 工程、代码和版本由作者在自己的仓库发布，社区不会复制文件或自动同步更新。投稿前用未登录的窗口试一下链接。没有权利分发的素材，可以列出名称、获取方式和放置位置。
 
