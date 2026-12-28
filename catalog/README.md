@@ -8,6 +8,7 @@
 
 | 项目 | 分类 | 一句话介绍 | 下载 | 投稿与分工 |
 | --- | --- | --- | --- | --- |
+| [测试示例 · Golden 双灯练习](https://github.com/NexusNoya/creator-relay) | 创作笔记 | 用 Blender 关掉一盏灯，分清哪盏灯照亮了暗部，哪盏灯勾出了轮廓。 | [下载](https://github.com/NexusNoya/creator-relay/releases/tag/golden-lights-v1.0) | [NexusNoya](https://github.com/NexusNoya/creator-relay/issues/1) |
 <!-- end-repositories -->
 
 [关联我的仓库](https://github.com/NexusNoya/creator-relay/issues/new?template=share.yml) · [查看待收录项目](https://github.com/NexusNoya/creator-relay/pulls) · [更新链接或署名](https://github.com/NexusNoya/creator-relay/issues/new?template=update.yml)
